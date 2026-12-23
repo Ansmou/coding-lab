@@ -1,0 +1,12 @@
+{
+  "id": "coding-lab",
+  "repo": "coding-lab",
+  "name": "Coding",
+  "shortName": "Coding",
+  "title": "Coding: story lessons for ages 8 to 12 | Learn with Famza",
+  "description": "Coding told as a story for ages 8 to 12: clear steps, loops, data and staying safe online. It builds ideas children meet later at IGCSE and O Level.",
+  "about": "Coding is a set of story lessons for children aged 8 to 12. In the workshops of Gearwick Lane, children help a very literal robot with clear steps, loops, decisions, data, how a computer works inside, and staying safe online. It builds the ideas children meet later at IGCSE and O Level.",
+  "icon": "🤖",
+  "themeColour": "#8a5530",
+  "offline": true
+}

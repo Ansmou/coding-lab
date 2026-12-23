@@ -1,0 +1,32 @@
+{
+  "id": "./",
+  "name": "Coding",
+  "short_name": "Coding",
+  "description": "Coding told as a story for ages 8 to 12: clear steps, loops, data and staying safe online. It builds ideas children meet later at IGCSE and O Level.",
+  "lang": "en-GB",
+  "start_url": "./",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#ffe3c0",
+  "theme_color": "#8a5530",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
