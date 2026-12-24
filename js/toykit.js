@@ -2132,7 +2132,7 @@ function mount(host,c,api){
     if(goal==='paint'&&!sim.ok){var k;for(k in ptEls)if(ptEls[k].getAttribute('opacity')!=='0'&&!tset[k])ptEls[k].setAttribute('fill','#e2574c');}
     if(sim.ok){
       sfx('tada');fx('rbt-hop');
-      t=lab+' did it! '+plural(sim.blocks,'block')+', '+plural(sim.steps,'step')+(sim.bumps?', '+plural(sim.bumps,'bump'):', no bumps')+'.';
+      t=lab+' did it! '+plural(sim.blocks,'block')+', '+plural(sim.steps,'command')+(sim.bumps?', '+plural(sim.bumps,'bump'):', no bumps')+'.';
       if(!M.done(s))t+=' That is '+s.wins+' of '+(c.need||1)+'. Press GO to see it again.';
     }else{
       sfx('almost');if(sim.dizzy)fx('rbt-wob');

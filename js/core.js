@@ -96,14 +96,68 @@ PL.load=function(p){
   }
   PL.tooNew=newer(d);
   PL.P=fix(d);
+  seenRaw=raw;seenBase=JSON.stringify(PL.P);
   safe(function(){localStorage.setItem(KEY+'last',p);});
   PL.famSync(p);
   return PL.P;
 };
 PL.save=function(){
   if(!PL.P||PL.frozen||PL.tooNew)return false;
-  if(newerRaw(safe(function(){return localStorage.getItem(KEY+PL.pid);},null))){PL.tooNew=true;if(PL.onTooNew)setTimeout(PL.onTooNew,0);return false;}   /* another tab runs a newer version */
-  try{localStorage.setItem(KEY+PL.pid,JSON.stringify(PL.P));return true;}catch(e){return false;}
+  var now=safe(function(){return localStorage.getItem(KEY+PL.pid);},null);
+  if(newerRaw(now)){PL.tooNew=true;if(PL.onTooNew)setTimeout(PL.onTooNew,0);return false;}   /* another tab runs a newer version */
+  if(now!==null&&now!==seenRaw)takeIn(now);   /* another tab has saved this child since we last looked: keep both */
+  try{var s=JSON.stringify(PL.P);localStorage.setItem(KEY+PL.pid,s);seenRaw=seenBase=s;return kept(true);}catch(e){return kept(false);}
+};
+/* ---------- the browser will not keep anything (site data blocked, some private windows) or has no room left ----------
+   PL.keeps: the last try to save worked. PL.keepWhy: 'blocked' or 'full'. PL.onKeeps (engine.js) tells the grown-ups. */
+PL.keeps=true;PL.keepWhy='';
+function kept(ok){
+  if(ok!==PL.keeps){PL.keeps=ok;PL.keepWhy=ok?'':(probe()?'full':'blocked');if(PL.onKeeps)setTimeout(PL.onKeeps,0);}
+  return ok;
+}
+function probe(){try{localStorage.setItem(KEY+'probe','1');localStorage.removeItem(KEY+'probe');return true;}catch(e){return !!e&&/quota/i.test(String(e.name)+' '+String(e.message));}}
+if(!probe()){PL.keeps=false;PL.keepWhy='blocked';}
+/* ---------- the same child open in two tabs (or an old page brought back by the Back button) ----------
+   seenRaw = what was stored for this child when we last read or wrote it; seenBase = the same after fix(). If the store holds something else, another
+   tab has saved since. mix() then keeps the changes of both: a thing only one side changed takes that side; lists keep the entries of both;
+   for a number both sides changed (or a pair of counts) the larger one wins; a thing one side changed and the other removed stays. Nothing here runs with one tab. */
+var seenRaw=null,seenBase='{}';
+function same(a,b){return JSON.stringify(a)===JSON.stringify(b);}
+function mix(mine,base,theirs){
+  if(theirs===undefined)return same(mine,base)?undefined:mine;
+  if(mine===undefined)return same(theirs,base)?undefined:theirs;
+  if(isObj(mine)&&isObj(theirs)){
+    var b=isObj(base)?base:{},ks={};
+    Object.keys(mine).concat(Object.keys(theirs)).forEach(function(k){if(k!=='__proto__')ks[k]=1;});
+    Object.keys(ks).forEach(function(k){var v=mix(has(mine,k)?mine[k]:undefined,has(b,k)?b[k]:undefined,has(theirs,k)?theirs[k]:undefined);if(v===undefined)delete mine[k];else mine[k]=v;});
+    return mine;
+  }
+  if(Array.isArray(mine)&&Array.isArray(theirs)){
+    if(mine.length===theirs.length&&mine.concat(theirs).every(function(x){return typeof x==='number';})){   /* a pair of counts such as [right, asked] */
+      theirs.forEach(function(x,i){mine[i]=mix(mine[i],Array.isArray(base)?base[i]:undefined,x);});return mine;
+    }
+    var old={},got={},out;(Array.isArray(base)?base:[]).forEach(function(x){old[JSON.stringify(x)]=1;});theirs.forEach(function(x){got[JSON.stringify(x)]=1;});
+    var own={};mine.forEach(function(x){own[JSON.stringify(x)]=1;});
+    out=theirs.filter(function(x){var s=JSON.stringify(x);return own[s]||!old[s];}).concat(mine.filter(function(x){var s=JSON.stringify(x);return !old[s]&&!got[s];}));
+    mine.length=0;out.forEach(function(x){mine.push(x);});return mine;
+  }
+  if(same(mine,base))return theirs;
+  if(same(theirs,base))return mine;
+  return typeof mine==='number'&&typeof theirs==='number'?Math.max(mine,theirs):mine;
+}
+function takeIn(raw){
+  var d=safe(function(){return JSON.parse(raw);},null);if(!isObj(d))return false;
+  d=fix(d);var next=JSON.stringify(d);
+  mix(PL.P,safe(function(){return JSON.parse(seenBase);},{}),d);
+  seenRaw=raw;seenBase=next;return true;
+}
+/* has another tab saved this child since we last looked? Then take it in. true = something changed */
+PL.fresh=function(){
+  if(!PL.P||PL.frozen||PL.tooNew)return false;
+  var now=safe(function(){return localStorage.getItem(KEY+PL.pid);},null);
+  if(now===null||now===seenRaw)return false;
+  if(newerRaw(now)){PL.tooNew=true;if(PL.onTooNew)setTimeout(PL.onTooNew,0);return false;}
+  return takeIn(now);
 };
 /* Each child is a profile. Profiles are made on the device by typing a name (ids p1, p2, ...; F and H are earlier ones that still work).
    They are found by looking at the saves on this device, so there is no list that could get out of step with the saves. */
@@ -235,7 +289,7 @@ var AC=null,master=null;
 function ac(){
   if(PL.muted())return null;
   if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.4;master.connect(AC.destination);}catch(e){return null;}}
-  if(AC.state==='suspended')safe(function(){AC.resume();});
+  if(AC.state!=='running')safe(function(){var p=AC.resume();if(p&&p.catch)p.catch(function(){});});   /* 'suspended', or 'interrupted' on an iPhone or iPad after a call or the lock screen */
   return AC;
 }
 window.tone=function(f,dur,type,vol,when){
@@ -314,7 +368,8 @@ window.addEventListener('pagehide',function(){PL.stopSpeak();});
 var UNDO=KEY+'undoRestore',FMT=1,MAXFILE=6e6;
 function ownKeys(){var a=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf(KEY)===0&&k!==UNDO&&!/_backup_v1$/.test(k))a.push(k);}return a.sort();}
 PL.backupData=function(){
-  var data={};ownKeys().forEach(function(k){data[k]=localStorage.getItem(k);});
+  var data={};safe(function(){ownKeys().forEach(function(k){data[k]=localStorage.getItem(k);});});
+  if(!PL.keeps&&PL.P&&!PL.tooNew)data[KEY+PL.pid]=JSON.stringify(PL.P);   /* the browser is not keeping the progress: the file gets what is on the screen */
   return {kind:'story-lab-backup',format:FMT,app:KEY,title:PACK.title||'',date:new Date().toISOString(),data:data};
 };
 /* who is inside a set of saved values: [{id,name,done}] */
@@ -384,6 +439,6 @@ window.addEventListener('storage',function(e){if(e.key===UNDO&&e.newValue){PL.fr
 /* ---------- toast ---------- */
 PL.toast=function(html){
   var t=$('toast');if(!t)return;t.innerHTML=html;t.style.display='block';
-  clearTimeout(PL.toast._t);PL.toast._t=setTimeout(function(){t.style.display='none';},2600);
+  clearTimeout(PL.toast._t);PL.toast._t=setTimeout(function(){t.style.display='none';},Math.max(2600,(t.textContent||'').length*70));   /* longer words stay longer */
 };
 })();

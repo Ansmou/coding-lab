@@ -300,6 +300,25 @@ function react(kind){
   stg.innerHTML=html;if(kind==='cheer')burst(stg);
 }
 
+/* ---------- the browser is not keeping the progress (PL.keeps, core.js): tell the grown-ups, once over the page and then in the page ---------- */
+function keepText(){return PL.keepWhy==='full'?'There is no room left in this browser. Save a backup file on the grown-ups page before you close this page. You can load it in another browser.':'This browser does not let the app save. You can still play, but the progress goes when this page closes. A private window, or a setting that blocks site data, can cause this. To keep today’s progress, save a backup file on the grown-ups page.';}
+function keepCard(){return PL.keeps?'':'<div class="card keepNo"><b>Grown-ups: progress is not being saved.</b> '+esc(keepText())+'</div>';}
+var keepTold=false;
+function keepTell(){
+  if(PL.keeps||keepTold||BOOT)return;keepTold=true;
+  var d=document.createElement('div');d.className='keepBar';d.setAttribute('role','alert');
+  d.innerHTML='<p><b>Grown-ups: progress is not being saved.</b> '+esc(keepText())+'</p><div class="btnRow mid"><button class="btn sm go" type="button">OK</button></div>';
+  $('stage').appendChild(d);
+  d.querySelector('button').onclick=function(){SFX.tap();if(d.parentNode)d.parentNode.removeChild(d);};
+}
+PL.onKeeps=function(){if(!PL.keeps)keepTell();};
+/* another tab has saved this child, or the Back button brought an old copy of this page back: show what is saved now.
+   Inside a chapter nothing is redrawn (core.js has already put the two together) */
+function takeFresh(){if(BOOT||cur.s==='gu')return;if(PL.fresh()&&(cur.s==='home'||cur.s==='world'||cur.s==='words'))render();}
+window.addEventListener('storage',function(e){if(PL.P&&e.key===PL.KEY+PL.pid&&e.newValue!==null)takeFresh();});
+window.addEventListener('pageshow',function(e){if(e.persisted)takeFresh();});
+document.addEventListener('visibilitychange',function(){if(!document.hidden)takeFresh();});
+
 /* ---------- the workshop home ---------- */
 var CRATES=NEXT.WORLDS;
 /* a player who has not answered or finished anything yet is new: no "welcome back" */
@@ -323,7 +342,7 @@ function home(){
   var h='<div class="bar" style="justify-content:center">'+signHTML()+sndHTML()+'</div>'
    +'<div class="stageBox" id="hstage">'+stageSVG('',{})+'</div><div class="bubble" id="bub" style="position:absolute"></div>'
    +'<div class="shelf" id="shelf"></div><div class="shelfBoard"></div>'
-   +'<div class="bench">'+(PL.streakNow()>=2?'<div class="streak">🌟 '+PL.streakNow()+' days in a row</div>':'')+'<div class="crates" id="crates"></div>'
+   +'<div class="bench">'+keepCard()+(PL.streakNow()>=2?'<div class="streak">🌟 '+PL.streakNow()+' days in a row</div>':'')+'<div class="crates" id="crates"></div>'
    +'<div class="foot"><button class="btn sm" id="whoBtn" type="button">👤 '+esc(P.name||'Explorer')+' ▾</button><button class="btn sm" id="guBtn" type="button">📊 For grown-ups</button><button class="btn sm rdSw" id="rmBtn" type="button" aria-pressed="'+(P.readMe===true)+'">'+rmLabel()+'</button>'+(PACK.homeLink?'<button class="btn sm" id="hlBtn" type="button">'+esc(PACK.homeLink.text)+'</button>':'')+'</div></div>';
   scr().innerHTML=h;
   var stg=$('hstage'),bub=$('bub');stg.appendChild(bub);bub.style.position='absolute';
@@ -332,9 +351,10 @@ function home(){
   var c='';
   CRATES.forEach(function(k){
     var eps=worldEps(k.id),ready=eps.length>0,nx=ready?nextEpOf(k.id):null;if(nx&&!isOpen(nx))nx=null;var doneN=eps.filter(function(e){return done(e.id);}).length;
-    /* PACK.openAll: every world is open, so only a world already started wobbles (or the first world for a brand-new explorer) */
-    var wob=nx&&(!OPEN_ALL||doneN>0||(k===CRATES[0]&&!Object.keys(P.done||{}).length));
-    c+='<button class="crate'+(wob?' rec':'')+(ready?'':' soon')+'" type="button" data-c="'+k.id+'">'+(nx?'<span class="tag">'+(doneN?'NEXT':'NEW')+'</span>':'')+ART.prop(k.prop)+'<span>'+esc(k.name)+'</span>'+(ready?'<small>'+doneN+' of '+eps.length+' stories</small>':'<small>soon</small>')+'</button>';
+    /* every world has an open chapter, so only a world already started wobbles (or the first world for a brand-new explorer, with a START tag) */
+    var first=k===CRATES[0]&&!Object.keys(P.done||{}).length;
+    var wob=nx&&(doneN>0||first);
+    c+='<button class="crate'+(wob?' rec':'')+(ready?'':' soon')+'" type="button" data-c="'+k.id+'">'+(nx?'<span class="tag">'+(doneN?'NEXT':first?'START':'NEW')+'</span>':'')+ART.prop(k.prop)+'<span>'+esc(k.name)+'</span>'+(ready?'<small>'+doneN+' of '+eps.length+' stories</small>':'<small>soon</small>')+'</button>';
   });
   c+='<button class="crate" type="button" data-c="book">'+ART.prop('book')+'<span>My Word Book</span><small>'+n+' words</small></button>';
   var pool=B.pool().length;
@@ -376,9 +396,11 @@ function oldCopy(p,t){
   return safe(function(){var raw=localStorage.getItem(PL.KEY+p);if(!raw)return false;var o=JSON.parse(raw);o.name=nameOf(t);o.avatar=avatarOf(t);var s=JSON.stringify(o);localStorage.setItem(PL.KEY+t,s);return localStorage.getItem(PL.KEY+t)===s;},false);
 }
 function oldMark(p){safe(function(){var m=JSON.parse(localStorage.getItem(PL.KEY+OLDP.seenKey)||'{}');m[p]=1;localStorage.setItem(PL.KEY+OLDP.seenKey,JSON.stringify(m));});}
-function signHTML(){var s=PACK.sign||['',PACK.title||'Story Lab'];return '<div class="sign"><span>'+esc(s[0]||'')+'</span>'+esc(s[1]||'')+'</div>';}
+function signHTML(){var s=PACK.sign||['',PACK.title||'Story Lab'];return '<div class="sign" role="heading" aria-level="1"><span>'+esc(s[0]||'')+'</span>'+esc(s[1]||'')+'</div>';}
 function headSVG(w){return ART.head(w,'head');}
-function cleanName(v){return String(v||'').replace(/[<>&"'`]/g,'').replace(/\s+/g,' ').trim().slice(0,14);}
+var NMAX=24;   /* the longest name */
+/* the apostrophe of a name such as Ma'az stays, as a curly one (a straight one could end an attribute) */
+function cleanName(v){return String(v||'').replace(/['`]/g,'\u2019').replace(/[<>&"]/g,'').replace(/\s+/g,' ').trim().slice(0,NMAX).trim();}
 function who(){
   stopSim();stopTyper();closeSheet();document.onkeydown=null;clearInterval(homeTimer);
   var ids=PL.profiles(),cards='';
@@ -399,7 +421,7 @@ function who(){
   function showAdd(){
     var first=!ids.length,av=AVATARS[ids.length%AVATARS.length],fam=PL.famNames().map(cleanName).filter(Boolean);
     $('addBox').innerHTML='<div class="card addCard"><p style="margin:0 0 8px;font-weight:700">'+(first?(fam.length?'Tap your name, or type a new one. Then pick a buddy.':'Type a name, and pick a buddy.'):'What should '+esc(NAMES[TEACHER]||'we')+' call you?'+(fam.length?' Tap your name, or type a new one.':''))+'</p>'
-      +(fam.length?'<div class="famRow" id="famRow">'+fam.map(function(n){return '<button type="button" class="btn sm">'+esc(n)+'</button>';}).join('')+'</div>':'')+'<input id="nm" class="nmIn" maxlength="14" autocomplete="off" autocapitalize="words" placeholder="Name" aria-label="Name"><div class="avRow" id="avRow">'+AVATARS.map(function(a){return '<button type="button" class="av'+(a===av?' on':'')+'" data-a="'+a+'" aria-label="'+esc(NAMES[a]||a)+'">'+headSVG(a)+'</button>';}).join('')+'</div><div style="margin-top:10px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn go" id="nmOk" type="button">Let’s go! ➤</button>'+(first?'':'<button class="btn sm" id="nmNo" type="button">Cancel</button>')+'</div></div>';
+      +(fam.length?'<div class="famRow" id="famRow">'+fam.map(function(n){return '<button type="button" class="btn sm">'+esc(n)+'</button>';}).join('')+'</div>':'')+'<input id="nm" class="nmIn" maxlength="'+NMAX+'" autocomplete="off" autocapitalize="words" placeholder="Name" aria-label="Name"><div class="avRow" id="avRow">'+AVATARS.map(function(a){return '<button type="button" class="av'+(a===av?' on':'')+'" data-a="'+a+'" aria-label="'+esc(NAMES[a]||a)+'">'+headSVG(a)+'</button>';}).join('')+'</div><div style="margin-top:10px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn go" id="nmOk" type="button">Let’s go! ➤</button>'+(first?'':'<button class="btn sm" id="nmNo" type="button">Cancel</button>')+'</div></div>';
     var inp=$('nm'),fb=$('famRow')?$('famRow').querySelectorAll('button'):[];
     if(fb.length)fb[0].focus();else inp.focus();   /* names to tap: do not bring up the keyboard over them */
     Array.prototype.forEach.call(fb,function(b,i){b.onclick=function(){SFX.pop();inp.value=fam[i];};});
@@ -458,13 +480,13 @@ PL.onTooNew=function(){if(cur.s!=='who'){newerScreen();focusOn(headOf());}};
 var sheetFrom=null;   /* the word that opened the card: it gets the focus back */
 function closeSheet(){
   var o=$('sheetOv'),f=sheetFrom;if(!o)return;
-  var was=!o.hidden&&!!o.firstChild;o.hidden=true;o.innerHTML='';sheetFrom=null;
+  var was=!o.hidden&&!!o.firstChild;o.hidden=true;o.innerHTML='';sheetFrom=null;scr().inert=false;
   if(was&&f&&document.documentElement.contains(f)&&(focusLost()||f===document.activeElement))focusOn(f);
 }
 function re(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function openWord(id){
   var w=PL.words[id];if(!w)return;
-  var fresh=PL.collect(id);var o=$('sheetOv');if(o.hidden||!o.firstChild)sheetFrom=focusLost()?null:document.activeElement;o.hidden=false;
+  var fresh=PL.collect(id);var o=$('sheetOv');if(o.hidden||!o.firstChild)sheetFrom=focusLost()?null:document.activeElement;o.hidden=false;scr().inert=true;   /* the page behind the card cannot be reached until it closes */
   var ex=w.ex?esc(w.ex).replace(new RegExp('\\b'+re(esc(w.w))+'\\w*','i'),function(m){return '<b>'+m+'</b>';}):'';
   o.innerHTML='<div class="sheet" role="dialog" aria-modal="true" aria-label="'+esc(w.w)+'"><div class="wtop"><div class="wbig">'+esc(w.w)+'</div>'
    +(PL.voice()?'<button class="btn sm" id="wsay" type="button">🔊 Say it</button>':'')+'<button class="btn sm" id="wx" type="button" aria-label="Close">✕</button></div>'
@@ -478,7 +500,12 @@ function openWord(id){
   focusOn(o.querySelector('.sheet'));
 }
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.wd,[data-w]');if(b&&b.getAttribute('data-w')){e.preventDefault();openWord(b.getAttribute('data-w'));}});
-document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSheet();});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){closeSheet();return;}
+  var o=$('sheetOv');if(e.key!=='Tab'||!o||o.hidden)return;   /* Tab goes round inside the card */
+  var l=o.querySelectorAll('button'),a=document.activeElement,i=Array.prototype.indexOf.call(l,a);if(!l.length)return;
+  if(e.shiftKey?i<=0:i===l.length-1){e.preventDefault();l[e.shiftKey?l.length-1:0].focus();}
+});
 function wordBook(){
   var ws=PL.collected(),h='<div class="bar"><button class="btn sm" id="back" type="button">◀ Workshop</button><h1>My Word Book</h1>'+sndHTML()+'</div><div class="panel">';
   h+=ws.length?'<div class="chips">'+ws.map(function(w){return '<button type="button" class="chip" data-w="'+w.id+'">'+esc(w.w)+'</button>';}).join('')+'</div>':'<div class="card">Nothing here yet. Words jump into this book when you discover them in a story!</div>';
@@ -697,6 +724,7 @@ function askQ(host,q,cx){
     cf.innerHTML='<div class="cfq">How sure are you? <small>'+esc(T('confHint','Clever people always say.'))+'</small></div><div class="cfrow"><button type="button" data-c="g">'+CONF_TXT.g+'</button><button type="button" data-c="t">'+CONF_TXT.t+'</button><button type="button" data-c="s">'+CONF_TXT.s+'</button></div><button type="button" class="cfskip" data-c="">Just check my answer ▸</button>';
     Array.prototype.forEach.call(cf.querySelectorAll('button'),function(b){b.onclick=function(){SFX.pop();go(b.getAttribute('data-c')||null);};});
     cf.scrollIntoView({behavior:SB,block:'nearest'});
+    if(!focusOn(cf.querySelector('.cfq')))announce('How sure are you?');
   }
   if(t==='think'){
     body.innerHTML='<button class="btn" id="peek" type="button">Peek at the answer 👀</button>';
@@ -715,7 +743,7 @@ function askQ(host,q,cx){
         var o=opts[S.pick];
         if(!o.ok&&canRetry&&!S.second){b.classList.remove('picked');b.classList.add('almost','tried');b.disabled=true;retry(conf,o.m);return;}
         Array.prototype.forEach.call(bs,function(x){var oo=opts[+x.getAttribute('data-k')];x.disabled=true;x.classList.remove('picked');if(oo.ok)x.classList.add('good');else if(x===b)x.classList.add('almost');});
-        resolve(o.ok,conf,o.m,S.second&&!o.ok?'The right answer is <b>'+esc(rightText(q))+'</b>.':'');
+        resolve(o.ok,conf,o.m,S.second&&!o.ok?'The right answer is <b>'+esc(String(rightText(q)).replace(/[.]$/,''))+'</b>.':'');
       });
     };});
   }else if(t==='fill'){
@@ -756,11 +784,12 @@ function askQ(host,q,cx){
     Array.prototype.forEach.call(oc,function(b){b.onclick=function(){
       if(S.done)return;var o=items[+b.getAttribute('data-k')];
       if(o.i===nextI){
-        SFX.pop();var sl=$('sl'+nextI);sl.innerHTML='<span>'+(nextI+1)+'</span>'+esc(o.t);sl.classList.add('in');b.disabled=true;b.style.visibility='hidden';nextI++;
+        SFX.pop();var sl=$('sl'+nextI);sl.innerHTML='<span>'+(nextI+1)+'</span>'+esc(o.t);sl.classList.add('in');b.disabled=true;b.style.visibility='hidden';nextI++;fb.innerHTML='';
+        if(nextI<items.length)focusOn(Array.prototype.filter.call(oc,function(x){return !x.disabled;})[0]);
         if(nextI>=items.length){resolve(S.errs===0,null,null,S.errs?'You got the whole order in the end! There was a slip on the way, so this one will come back for more practice.':'');}
       }else{
         S.errs++;SFX.almost();b.classList.add('shake');setTimeout(function(){b.classList.remove('shake');},500);
-        fb.innerHTML='<div class="fbHead no">Not that one yet. What comes first?</div>';
+        fb.innerHTML='<div class="fbHead no">'+(nextI?'Not that one yet. What comes next?':'Not that one yet. What comes first?')+'</div>';announce(fb.textContent);
       }
     };});
   }
@@ -1003,7 +1032,7 @@ function predictPhase(E){
   B.met(wordsIn(pr.q));
   typeText(s,PL.fmt(pr.q),TEACHER);
   var h='<h2>What do you think?</h2><div class="choices">';
-  pr.opts.forEach(function(o){h+='<button class="choice'+(E.guessed&&E.pred===o.k?' picked':'')+'" type="button" data-k="'+o.k+'">'+o.icon+'<span>'+esc(o.label)+'</span></button>';});
+  pr.opts.forEach(function(o){h+='<button class="choice'+(E.guessed&&E.pred===o.k?' picked':'')+'" type="button" data-k="'+o.k+'"><span class="ci" aria-hidden="true">'+o.icon+'</span><span>'+esc(o.label)+'</span></button>';});
   $('panel').innerHTML=h+'</div>'+(E.guessed?'<p class="muted" style="text-align:center">Your first guess is marked. Tap any answer to go on.</p>':'');
   focusOn($('panel').querySelector('h2'));
   Array.prototype.forEach.call(document.querySelectorAll('.choice'),function(b){b.onclick=function(){
@@ -1068,7 +1097,7 @@ function endEpisode(E){
   var d=E.d,P=PL.P,all=progAll();E.phase='end';E.fin=true;if(all&&all[d.id])delete all[d.id];   /* finished: no place to keep (saved just below) */
   var sp=$('stops');if(sp)sp.hidden=true;
   var first=!P.done||!P.done[d.id];
-  P.done=P.done||{};if(first)P.done[d.id]=Date.now();P.gadgets=P.gadgets||[];if(P.gadgets.indexOf(d.gadget.id)<0)P.gadgets.push(d.gadget.id);PL.save();PL.touchStreak();
+  P.done=P.done||{};if(first)P.done[d.id]=Date.now();P.gadgets=P.gadgets||[];if(P.gadgets.indexOf(d.gadget.id)<0)P.gadgets.push(d.gadget.id);PL.save();PL.touchStreak();if(first)keepAsk();
   SFX.tada();
   var w=$('who');w.textContent=NAMES[TEACHER];w.className='who '+TEACHER;typeText($('say'),PL.fmt(d.gadget.line),TEACHER);
   var cf2={};Object.keys(STG.people||{}).forEach(function(k){cf2[k]='cheer';});
@@ -1201,10 +1230,18 @@ function errText(l){return l.slice().reverse().map(function(x){var d=new Date(+x
 /* ---------- backup and restore (the work is done in core.js: backupData, checkBackup, restoreBackup, undoRestore) ---------- */
 function dayText(t){var d=new Date(t);return isNaN(d.getTime())?'an unknown date':d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});}
 function chN(n){return n+' chapter'+(n===1?'':'s')+' finished';}
+/* Safari (every browser on an iPhone or iPad is Safari inside). It clears what a site has saved after 7 days of use without a tap on that site */
+var SAFARI=(function(){var u=navigator.userAgent||'',v=navigator.vendor||'';return /iPhone|iPad|iPod/.test(u)||(/Apple/.test(v)&&/Safari/.test(u));})();
+/* the day of the last backup (KEY+'bkuDay', additive) */
+function bkuWhen(){var t=+safe(function(){return localStorage.getItem(PL.KEY+'bkuDay');},0)||0;return t?'Last backup file: '+esc(dayText(t))+'.':'No backup file has been saved from this browser yet.';}
+/* ask the browser to keep this site's data when it is short of room. Chrome, Edge and Safari decide by themselves without a question; Firefox would show one, so it is not asked */
+function keepAsk(){safe(function(){var s=navigator.storage;if(!s||!s.persist||/firefox|fxios/i.test(navigator.userAgent))return;s.persisted().then(function(y){if(!y)return s.persist();}).catch(function(){});});}
 function safeHTML(){
   var u=PL.undoInfo();
   return '<h3 class="gh">Keep the progress safe</h3><div class="card" id="bkuCard"><p>Progress is kept in this browser only. A backup file protects it, and can move it to another device.</p>'
    +'<div class="btnRow"><button class="btn sm" id="bkuSave" type="button">💾 Save a backup file</button><button class="btn sm" id="bkuLoad" type="button">📂 Load a backup file</button></div><input type="file" id="bkuFile" hidden aria-label="Choose a backup file"><div id="bkuBox" role="status"></div>'
+   +'<p class="sm2" id="bkuWhen">'+bkuWhen()+'</p>'
+   +(SAFARI?'<p class="sm2"><b>iPhone, iPad and Safari:</b> Safari can delete what a site has saved if nobody taps on the site for 7 days of browsing. Before a break, save a backup file.</p>':'')
    +(u?'<div class="btnRow"><button class="btn sm" id="bkuUndo" type="button">↩ Undo the last restore</button></div><p class="sm2">The last restore was on '+esc(dayText(u.t))+'.</p>':'')+'</div>';
 }
 function bindSafe(){
@@ -1231,6 +1268,7 @@ function bindSafe(){
       var f=PL.backupData(),url=URL.createObjectURL(new Blob([JSON.stringify(f,null,1)],{type:'application/json'})),a=document.createElement('a');
       a.href=url;a.download=String(PACK.title||'story-lab').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-backup-'+PL.today()+'.json';
       document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(url);},60000);
+      safe(function(){localStorage.setItem(PL.KEY+'bkuDay',String(Date.now()));});$('bkuWhen').textContent='Last backup file: '+dayText(Date.now())+'.';
       msg('Your browser is saving “'+a.download+'”. Look in your downloads, and keep the file somewhere safe.');
     }catch(e){msg('This browser could not save the file.');}
   });
@@ -1257,7 +1295,7 @@ function grownups(p){
   var h='<div class="bar"><button class="btn sm" id="back" type="button">◀ Workshop</button><h1>For grown-ups</h1>'+sndHTML()+'</div><div class="panel gu">';
   h+='<div class="tabs">'+PL.profiles().map(function(x){return '<button type="button" class="tab'+(x===PL.pid?' on':'')+'" data-p="'+x+'">'+esc(nameOf(x))+'</button>';}).join('')+'</div>';
   h+='<div class="card sumc"><h3>'+esc(nm)+' at a glance <button class="btn sm" id="rn" type="button" style="margin-left:8px;padding:2px 12px">✏ Rename</button></h3><div id="rnBox"></div>'+lines.map(function(l){return '<p>'+esc(l)+'</p>';}).join('')+'<button class="btn sm" id="cp" type="button">📋 Copy this summary</button></div>';
-  h+=safeHTML();
+  h+=keepCard()+safeHTML();
   if(LATER1)h+=later1HTML(nm);
   if(!r.worlds.length)h+='<div class="card">Nothing to show yet. After a story and a few questions, each idea will appear here with how it is going.</div>';
   else h+='<p class="sm2 rule">An idea is called Strong only after right answers on at least two different days. If it is not revisited for a long time, it fades.</p>';
@@ -1307,7 +1345,7 @@ function grownups(p){
   bind('erCp',function(){copyText((PACK.title||'App')+' problem list\n'+errText(PL.errList()));});bind('erCl',function(){PL.clearErrs();again(function(){grownups({});});});
   bindSafe();
   bind('rn',function(){
-    $('rnBox').innerHTML='<div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0"><input id="rnIn" class="nmIn" style="max-width:220px" maxlength="14" autocomplete="off" aria-label="Name" value="'+esc(PL.P.name||'')+'"><button class="btn sm" id="rnOk" type="button">Save name</button></div>';
+    $('rnBox').innerHTML='<div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0"><input id="rnIn" class="nmIn" style="max-width:300px" maxlength="'+NMAX+'" autocomplete="off" aria-label="Name" value="'+esc(PL.P.name||'')+'"><button class="btn sm" id="rnOk" type="button">Save name</button></div>';
     $('rnIn').focus();
     function fin(){var v=cleanName($('rnIn').value);if(!v){PL.toast('Type a name first.');return;}if(PL.profiles().some(function(id){return id!==PL.pid&&nameOf(id).toLowerCase()===v.toLowerCase();})){PL.toast('Someone here already has that name.');return;}PL.P.name=v;PL.save();PL.famSync(PL.pid,true);again(function(){grownups({});},'.sumc h3');}
     bind('rnOk',fin);$('rnIn').onkeydown=function(e){if(e.key==='Enter')fin();};
@@ -1322,7 +1360,7 @@ function later1HTML(nm){
   var ll=laterOpen(),dflt=T('askWho','a grown-up'),h='<h3 class="gh" id="latH">🙋 Questions saved for later'+(ll.length?' ('+ll.length+')':'')+'</h3>';
   if(!ll.length)h+='<div class="card">None right now. When a question feels too hard, '+esc(nm)+' can tap “Save it for later” and it will appear here, ready to talk about.</div>';
   ll.forEach(function(x){var q=qById(x.qid),d=NEXT.byId[x.ep];h+='<div class="card latg"><small class="muted">'+esc(d?d.title:'')+' · saved '+esc(B.when(x.t))+'</small><p><b>'+esc(PL.plain(q.q||''))+'</b></p><p><b>Answer:</b> '+esc(PL.plain(String(rightText(q))))+'</p>'+(q.why?'<p class="sm2">'+esc(PL.plain(q.why))+'</p>':'')+'<button class="btn sm" type="button" data-q="'+esc(x.qid)+'">✔ We talked about it</button></div>';});
-  return h+'<div class="card"><b>Who should they ask?</b> The button says “Save it for later: ask <span id="awNow">'+esc(askWho())+'</span>”.<div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0"><input id="awIn" class="nmIn" style="max-width:220px" maxlength="20" autocomplete="off" placeholder="'+esc(dflt)+'" value="'+esc(askWho()===dflt?'':askWho())+'"><button class="btn sm" id="awOk" type="button">Save</button></div><span class="sm2">For example “Dad”, “Mum” or “my teacher”. Leave it empty for “'+esc(dflt)+'”. It applies to everyone on this device.</span></div>';
+  return h+'<div class="card"><b>Who should they ask?</b> The button says “Save it for later: ask <span id="awNow">'+esc(askWho())+'</span>”.<div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0"><input id="awIn" aria-label="Who should they ask?" class="nmIn" style="max-width:220px" maxlength="20" autocomplete="off" placeholder="'+esc(dflt)+'" value="'+esc(askWho()===dflt?'':askWho())+'"><button class="btn sm" id="awOk" type="button">Save</button></div><span class="sm2">For example “Dad”, “Mum” or “my teacher”. Leave it empty for “'+esc(dflt)+'”. It applies to everyone on this device.</span></div>';
 }
 function later1Screen(){
   stopSim();stopTyper();closeSheet();document.onkeydown=null;
@@ -1357,11 +1395,12 @@ function laterScreen(){
   };});
 }
 NEXT.boot=function(){
+  scr().setAttribute('role','main');if(!window.LM)document.documentElement.classList.add('noKit');   /* noKit: no shared Home button, so the bar need not leave room for it */
   var last=PL.lastProfile();
   PL.famSync();
   if(last){PL.load(last);history.replaceState({s:'home',p:{}},'');cur={s:'home',p:{}};}
   else{history.replaceState({s:'who',p:{}},'');cur={s:'who',p:{}};}
-  render();
+  render();keepTell();
   var u=PL.undoInfo();if(u&&Date.now()-u.t<20000)PL.toast('✔ The saved progress is loaded.');
 };
 window.__next={go:go,sim:sim,PL:PL,B:B,cur:function(){return cur;},askQ:askQ,react:react,laterAdd:laterAdd,qById:qById};
