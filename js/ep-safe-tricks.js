@@ -17,11 +17,11 @@ NEXT.concept({id:'trick-spot',name:'Spot a trick message',world:'safe',room:'5.2
   dinner:'Which signs made the golden robot message look like a trick?',
   home:'Write six made-up messages on cards, three fine and three tricks. Ask someone to sort them and say which signs they spotted.'});
 NEXT.concept({id:'trick-link',name:'Check the link and the logo',world:'safe',room:'5.2',
-  sum:'A logo can be copied, so it does not prove a message is real. Look at the web address. Do not click a link that looks wrong or has odd spelling.',
+  sum:'A logo can be copied, so it does not prove a message is real. Look at the web address. Odd spelling is a warning, but good spelling is not proof. If you are not sure, do not click. Ask a grown-up to check with the shop.',
   dinner:'If a message has a shop’s picture on it, how can you check it is really from the shop?',
   home:'Write two made-up web addresses on paper, www.tea-cafe.example and www.tea-kafe.example. Spot which one is spelt wrong.'});
 NEXT.concept({id:'trick-tell',name:'Tell a grown-up',world:'safe',room:'5.2',
-  sum:'If a message feels wrong, do not answer it. Tell a grown-up, and delete it together. If you already clicked, you can still tell a grown-up, and no one is in trouble.',
+  sum:'If a message feels wrong, do not answer it, and do not delete it yet. Show it to a grown-up. They may keep it, report it or block the sender. If you already clicked, you can still tell a grown-up, and no one is in trouble.',
   dinner:'Who would you tell if a message felt strange, and what would you say?',
   home:'Practise saying to a grown-up: “I got a message and it feels strange.” Take turns being the child and the grown-up.'});
 
@@ -112,8 +112,8 @@ NEXT.episode({
     {type:'fill',c:'trick-link',uses:['url'],q:'Before you click a link, look at the web ___ for odd spelling, such as tea-kafe.',
       bank:['address',{t:'logo',m:'m-trick-official'},'colour'],a:'address',
       why:'The web address, called a URL, is where a link really goes. A logo can be copied, so it proves nothing. Odd spelling in the address is a warning.'},
-    {type:'order',c:'trick-tell',q:'A message feels strange. Put the best steps in order, first to last.',items:['Stop: do not click or answer','Tell a grown-up you trust','Delete it together'],
-      why:'First stop, so you do not click or answer. Then tell a grown-up. Then delete it together, so the trick is gone and nobody is alone with it.'},
+    {type:'order',c:'trick-tell',q:'A message feels strange. Put the best steps in order, first to last.',items:['Stop: do not click or answer','Show it to a grown-up you trust','Report it, and only then delete it'],
+      why:'First stop, so you do not click or answer. Then show it to a grown-up, so they can see what was sent. They may keep a picture of it and report it. Delete comes last.'},
     {c:'trick-spot',q:'A kind chat message says: “I am 10 too! Let us meet at the park.” You have never met them. What is best?',
       opts:['Do not go: tell a grown-up straight away',{t:'Go: they are friendly, so it is safe',m:'m-trick-friendlyStranger'},'Reply with the name of your park'],a:0,
       hint:'Can you know who is really typing?',
@@ -151,7 +151,7 @@ NEXT.episode({
   recall:[
     {c:'pass-secret',q:'Kip’s best friend says: “Tell me your game password. I am your best friend.” What should Kip do?',
       opts:['Keep it secret, even from a best friend',{t:'Share it, as a best friend can be trusted',m:'m-pass-friend'},'Post it where all your friends can find it'],a:0,
-      why:'A password works only while it is secret. Even a kind friend can pass it on by mistake. Only a grown-up you trust should know it.'},
+      why:'A password works only while it is secret. Even a kind friend can pass it on by mistake. Only a parent or carer should know it.'},
     {c:'pkt-web',q:'Nadir says the web and the internet are the same thing. Is he right?',
       opts:['No: the web is pages on the internet',{t:'Yes: they are just the same thing',m:'m-pkt-webIsNet'},'No: the web is wires, the internet is pages'],a:0,
       why:'The internet is the network of connected computers. The web is only the pages you reach over it. Email also uses the internet, but it is not the web.'},
@@ -166,7 +166,7 @@ NEXT.episode({
   gadget:{id:'too-good-gauge',name:'Too-Good Gauge',line:'The needle jumps when a prize is too good to be true. It is jumping now.'},
 
   next:{beats:[
-    {who:'narrator',say:'Zeba taps Delete. The golden letters vanish. She pins a card by the till: STOP. THINK. TELL. Then she tells the Lane’s tablet helper, so every shop is warned.'},
+    {who:'narrator',say:'Zeba shows the message to the Lane’s tablet helper, so every shop is warned. Then she taps Delete, and the golden letters vanish. She pins a card by the till: STOP. THINK. TELL.'},
     {who:'kip',face:'cheer',say:'Phew! Case solved. Zeba, can I post a photo of the café on ChatterPost? With the sign, the lamps, and me in my green hoodie?'},
     {who:'hana',face:'think',say:'And what could a stranger learn from that photo? And would it ever go away again?'},
     {who:'zeba',face:'think',say:'Hmm, let us check that first.'},

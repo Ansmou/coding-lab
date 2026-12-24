@@ -19,12 +19,12 @@ NEXT.concept({id:'if-check',name:'Check, then choose',world:'loops',room:'2.3',
   home:'Write three cards, such as “IF it is raining, take an umbrella”. A friend names the weather, and you say what to do.'});
 NEXT.concept({id:'if-else',name:'IF and ELSE',world:'loops',room:'2.3',
   sum:'IF with ELSE gives two paths. If the answer is yes, do the THEN part. If it is no, do the ELSE part. Never both.',
-  dinner:'IF the light is red, stop, ELSE go. Can both happen on the same go?',
-  home:'Put two paper squares on the floor, labelled THEN and ELSE. A friend calls “yes” or “no”, and you hop onto the right square.'});
+  dinner:'IF the light is green, go, ELSE stop. Can both happen on the same go?',
+  home:'Tape two paper squares flat to the floor, labelled THEN and ELSE. A friend calls “yes” or “no”, and you step onto the right square.'});
 NEXT.concept({id:'if-sensor',name:'Sensors, not guesses',world:'loops',room:'2.3',
   sum:'A sensor takes a reading of the world. A condition, such as “Is a wall ahead?”, turns that reading into yes or no. The program does not guess.',
   dinner:'How does an automatic door know that someone is there?',
-  home:'One person walks forward with eyes closed. Another says “wall ahead: yes” or “no”. The walker follows: IF wall ahead turn, ELSE step.'});
+  home:'Clear a room with no steps, and ask a grown-up to stay close. One person walks slowly, eyes closed, hands out. Another says “wall ahead: yes” or “no”. The walker follows: IF wall ahead turn, ELSE step.'});
 
 NEXT.misc({id:'m-if-both',c:'if-else',
   kid:'Lots of people think both THEN and ELSE run. Only one does. If the answer is yes, only THEN runs. If it is no, only ELSE runs.',
@@ -90,7 +90,7 @@ NEXT.episode({
     {who:'bolt',face:'cheer',say:'Beep-boop. I asked six times. Five answers were no. One answer was yes. Doing exactly that.'},
     {who:'hana',face:'happy',say:'The question sits inside a {{loop}}, so it is asked again on every go. That is how Bolt noticed the pond edge at just the right step.'},
     {who:'mina',face:'think',say:'And when the answer is no? A lone IF just carries on. It needs no ELSE. Only an IF with an ELSE has two paths.'},
-    {who:'kip',face:'smug',say:'Four blocks, six steps, no splash. Bolt is the cleanest he has been all week.'}
+    {who:'kip',face:'smug',say:'Four blocks, six goes, no splash. Bolt is the cleanest he has been all week.'}
   ],
 
   why:[

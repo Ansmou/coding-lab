@@ -54,7 +54,7 @@ NEXT.episode({
     {who:'shelby',radio:true,face:'worry',say:'Psst. Hana? Ms Shelby again, whispering, because libraries at night must be whispered in. I opened box 3 a second time. Still no book 42. Only a book about turnips.'},
     {who:'bolt',face:'happy',say:'Beep-boop. I wrote exactly what the list said. Box 3. Book 42. Doing exactly that. Is the lamp supposed to be this bright?'},
     {who:'kip',face:'think',say:'But WHY does a book need a box number AND a book number? Two numbers for one book. My mango bag only has one.'},
-    {who:'hana',face:'think',say:'Are they the same kind of number? Or do they do two different jobs? Let us look at a small copy of Bolt’s list.'},
+    {who:'hana',face:'think',say:'Are they the same kind of number? Or do they do two different jobs? Let us look at a small list of the same kind.'},
     {who:'narrator',say:'Hana sets four little boxes in a row on the bench and names the row Shelf. A slip in each box shows a book number. The boxes are numbered 1 to 4 from the left, the way Ms Shelby counts.'},
     {who:'mina',face:'smug',say:'Easy. Box 2 holds 2, and box 3 holds 3. One point to me already. I knew that.'},
     {who:'hana',face:'happy',say:'A point before the toy has run? Brave. Make a guess about box 3 first, and then we shall see.'}
@@ -89,7 +89,7 @@ NEXT.episode({
     {who:'hana',face:'think',say:'Some programming languages do start at 0. In this app we start at 1, like Ms Shelby’s shelves. Does it matter, as long as everyone knows which one is in use?'},
     {who:'bolt',face:'worry',say:'Beep-boop. Looking for Shelf[0]. Box zero. I cannot find it. I have checked under the bench twice.'},
     {who:'mina',face:'smug',say:'Of course you cannot. There is no box zero here. The first box is box 1. Hana, a point for noticing that before Bolt.'},
-    {who:'hana',face:'happy',say:'Now Ms Shelby’s problem is clearer. Bolt’s list says Shelf[3] should hold book 42. The real box 3 holds some other book. A box number is not a book number.'},
+    {who:'hana',face:'happy',say:'Now Ms Shelby’s problem is clearer. Bolt’s long list says box 3 should hold book 42. The real box 3 holds some other book. A box number is not a book number.'},
     {who:'shelby',radio:true,face:'think',say:'So the list and my real shelf disagree. Oh dear. Who moved my book? Not that I am blaming anyone. I am blaming the rain.'},
     {who:'hana',face:'happy',say:'Next, the loop. FOR I ← 1 TO LENGTH(Shelf) visits box 1, 2, 3 and 4 in turn. LENGTH is how many boxes there are. Here that is 4.'},
     {who:'kip',face:'smug',say:'So LENGTH is the biggest book, 30!'},

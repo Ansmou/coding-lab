@@ -42,7 +42,7 @@ function build(ctx){
 function ac(){
   if(window.PL&&PL.muted&&PL.muted())return null;   /* the sound on/off button (core.js) */
   if(!AC){try{build(new (window.AudioContext||window.webkitAudioContext)());}catch(e){return null;}}
-  if(!isOffline&&AC.state==='suspended'){try{AC.resume();}catch(e){}}
+  if(!isOffline&&AC.state!=='running'){try{var p=AC.resume();if(p&&p.catch)p.catch(function(){});}catch(e){}}   /* 'interrupted' on an iPhone or iPad after a call or the lock screen */
   return AC;
 }
 SFX.ready=ac;

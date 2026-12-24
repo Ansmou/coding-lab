@@ -211,7 +211,7 @@ NEXT.episode({
     {who:'hana',face:'think',say:'Bolt did exactly what we said, and we never said which way. To read a note, go back by the same number. Going forward only scrambles it twice.'},
     {who:'hana',face:'happy',say:'Scrambling a message so only the right person can read it is {{encryption}}. The number that says how far to move, here 3, is the {{cipherkey}}.'},
     {who:'mina',face:'smug',say:'So the key is a secret word. Like “swordfish”. I knew that. Writing it down.'},
-    {who:'hana',face:'think',say:'It is a number, Mina: how far to move each letter. Try key 5 on the note. You get KCCR YR RFC AJMAI RMUCP. Only key 3 makes words.'},
+    {who:'hana',face:'think',say:'It is a number, Mina: how far to move each letter. Try key 5 on the note. You get KCCR YR RFC AJMAI RMUCP. Only key 3 makes every word a real one.'},
     {who:'nadir',face:'happy',say:'Hmm-hmm. Everyone at my counter saw this note. Encryption does not hide that a note exists. It hides what the note says.'},
     {who:'kip',face:'think',say:'But WHY scramble a note that everyone can see?'},
     {who:'nadir',face:'happy',say:'A note passes through many hands. Scrambled, it only makes sense to someone who knows the key. The rest see nonsense, and hum.'},

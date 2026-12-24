@@ -111,7 +111,7 @@ NEXT.episode({
       why:'A message is cut into packets, and each packet travels on its own. One huge piece could get stuck, and then the whole message would be stuck.'},
     {c:'pkt-split',q:'Packet 2 finds a road that is very busy. What can happen?',
       opts:['A router sends it by another road',{t:'It must wait, every packet uses the same road',m:'m-pkt-sameRoute'},{t:'It is thrown away and forgotten'}],a:0,
-      why:'A router passes each packet along and can choose another road. Packets do not all use the same road. A slow packet is not thrown away.'},
+      why:'A router passes each packet along and can choose another road. Packets do not all use the same road. If a packet does get lost, it is not forgotten. It is sent again.'},
     {type:'num',c:'pkt-number',q:'Packets arrive in the order 2, 4, 1, 3. When the message is rebuilt, which packet number goes third?',a:3,min:1,max:4,step:1,
       wrong:{'1':'m-pkt-order'},uses:['packet'],
       why:'The computer uses the numbers, not the order of arrival. In order they go 1, 2, 3, 4, so packet 3 goes third. Packet 1 only arrived third, and that does not matter.'},

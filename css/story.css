@@ -1,11 +1,12 @@
 /* Story Lab engine: warm, chunky, story first. Subject colours live in js/pack.js, not here. */
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 :root{--ink:#3a2418;--ink2:#6b4a36;--paper:#fff6e6;--wood:#b97c43;--wood2:#8a5530;--gold:#ffb64d;--sky:#8fd0f5;--red:#e2574c;--blue:#3f87c9;--green:#5fa84f}
 body{margin:0;overflow:hidden;font-family:'Quicksand','Segoe UI',system-ui,sans-serif;color:var(--ink);background:#ffe3c0;font-size:17px}
 button{font-family:inherit;color:inherit}
 #stage{position:relative;width:100vw;height:100vh;height:100dvh;overflow:hidden;background:linear-gradient(180deg,#ffe3c0,#ffd2a0)}
-#screen{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+#screen{position:absolute;top:0;right:0;bottom:0;left:0;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
 .eye{animation:blink 5.4s infinite}
 @keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
 .tail{animation:tail 2.6s ease-in-out infinite}
@@ -47,7 +48,7 @@ button{font-family:inherit;color:inherit}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 .shelfBoard{height:10px;background:var(--wood2);box-shadow:0 3px 0 rgba(0,0,0,.18)}
 .bench{padding:16px 12px 40px;background:repeating-linear-gradient(90deg,#c98a4f 0 38px,#be7f46 38px 40px);min-height:200px}
-.crates{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px;max-width:760px;margin:0 auto}
+.crates{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(6.5rem,100%),1fr));gap:12px;max-width:760px;margin:0 auto}
 .crate{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px 8px;border:3px solid #6e4326;border-radius:16px;background:linear-gradient(180deg,#fff0d4,#ffe2b0);box-shadow:0 5px 0 #6e4326;cursor:pointer;min-height:124px;font-size:.88rem;font-weight:700;line-height:1.15;text-align:center}
 .crate:active{transform:translateY(4px);box-shadow:0 1px 0 #6e4326}
 .crate svg{width:74px;height:74px}
@@ -67,7 +68,7 @@ button{font-family:inherit;color:inherit}
 @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
 .panel{padding:14px 12px 40px;max-width:760px;margin:0 auto;width:100%}
 .panel h2{margin:4px 0 8px;font-size:1.15rem}
-.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:10px}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(6.5rem,100%),1fr));gap:10px}
 .choice{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px;border:3px solid var(--wood2);border-radius:16px;background:var(--paper);font-weight:700;font-size:1rem;cursor:pointer;min-height:112px;box-shadow:0 4px 0 var(--wood2)}
 .choice:active{transform:translateY(3px);box-shadow:none}
 .choice svg{width:62px;height:62px}
@@ -96,7 +97,7 @@ button{font-family:inherit;color:inherit}
 .dots{display:flex;gap:4px}.dots i{width:12px;height:12px;border-radius:50%;background:#e3cfb2;border:2px solid #b89868}.dots i.on{background:var(--gold);border-color:#c98a22}
 .tip{margin:8px auto;max-width:600px;padding:8px 14px;background:#fff;border:3px solid var(--ink);border-radius:16px;font-weight:700;text-align:center;line-height:1.35}
 .final{text-align:center}.final svg{width:120px;height:120px;animation:bob 2s ease-in-out infinite}
-.sheetOv{position:absolute;inset:0;z-index:60;background:rgba(58,36,24,.5);display:flex;align-items:flex-end;justify-content:center}
+.sheetOv{position:absolute;top:0;right:0;bottom:0;left:0;z-index:60;background:rgba(58,36,24,.5);display:flex;align-items:flex-end;justify-content:center}
 .sheetOv[hidden]{display:none}
 .sheet{width:100%;max-width:560px;max-height:86%;overflow-y:auto;background:var(--paper);border:4px solid var(--wood2);border-bottom:none;border-radius:24px 24px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));animation:up .22s ease both}
 @keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
@@ -112,7 +113,7 @@ button{font-family:inherit;color:inherit}
 }
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
 
-@media (max-width:520px){.ep .bar h1{display:none}.ep .bar{justify-content:space-between}}
+@media (max-width:520px){.ep .bar h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.ep .bar{justify-content:space-between}}   /* on a phone the title is only read out */
 .skip{display:block;margin:14px auto 0;opacity:.85}
 
 @media (orientation:landscape) and (min-width:700px){.ep.land.toying{display:block}.ep.land.toying .right{max-width:720px;margin:0 auto;padding:0 12px}}
@@ -496,3 +497,31 @@ button{font-family:inherit;color:inherit}
 /* ---- PACK.laterClassic: the first form of "save it for later" (the crate with a count, the list, the grown-ups cards) ---- */
 .crate .lateIc{font-size:52px;line-height:74px;height:74px}
 .lat1 .qtext,.latg p{margin:6px 0}
+/* ===== quality pass 2026-12-24 ===== */
+/* two quick taps never zoom the page in on an iPhone or iPad */
+button,a,.dlg,.bubble,[role=button]{touch-action:manipulation}
+/* the title in the top bar may take two lines (it used to be cut: "The Lighthou...") */
+.bar h1{white-space:normal;line-height:1.15;max-height:2.35em;overflow-wrap:break-word}
+/* an app without the shared Home button does not need the empty room it used to have on the left */
+.noKit .bar>#back{margin-left:-50px;flex:none}
+.bar .btn,.bar .pill{white-space:nowrap}
+.snd{font-size:min(1.25rem,26px)}
+/* long names, and many children */
+.whoCard{max-width:100%}.whoCard b,.whoCard small{max-width:100%;overflow-wrap:anywhere}
+.gu .tabs{flex-wrap:wrap}.tab{padding:6px 14px;min-width:0;max-width:100%;overflow-wrap:anywhere}
+.foot .btn{max-width:100%;overflow-wrap:anywhere}
+.crate span,.choice span{max-width:100%;overflow-wrap:break-word}
+.ci{display:contents}
+/* small words on a locked chapter: dark enough to read */
+.chap.lock{opacity:.92}
+/* the browser is not keeping the progress */
+.keepNo{background:#fff3c4;border-color:#c98a22;max-width:760px;margin:0 auto 18px;font-size:.95rem}
+.keepBar{position:absolute;left:0;right:0;bottom:0;z-index:70;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff3c4;border-top:4px solid #c98a22;font-weight:600;line-height:1.4}
+.keepBar p{max-width:640px;margin:0 auto}
+/* the cast, the shelf and the wobbling cards move for about 20 seconds and then rest. Each new line starts them again. While they move, the whole
+   picture is painted many times a second, which made slow tablets hot and slow to answer a tap */
+.pl:not(.cheering) .ch{animation-iteration-count:5}
+.eye{animation-iteration-count:4}.tail{animation-iteration-count:8}
+.steam,.glow,.wave,.orb{animation-iteration-count:8}.dlg .more{animation-iteration-count:16}.skykite,.skykite2{animation-iteration-count:3}
+.pl.cheering .hop{animation-iteration-count:20}
+.crate.rec,.chap.next,.slot.has svg{animation-iteration-count:8}
