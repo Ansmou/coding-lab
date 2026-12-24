@@ -19,7 +19,7 @@ PL.word({id:'testdata',w:'test data',say:'TEST DAY-tuh',room:'3.5',
   formal:'Test data is the set of input values used to check that an algorithm or program works. It should include normal data, extreme data at the edge of what is allowed, and data outside what is allowed.'});
 
 NEXT.concept({id:'trace-table',name:'A table of steps',world:'data',room:'3.5',
-  sum:'A trace table has a column for each box and a row for every step. You fill it in as if you were the computer, and write down every new value.',
+  sum:'A trace table has a column for each box and a new row each time a box changes. You fill it in as if you were the computer, and write down every new value.',
   dinner:'Why is it useful to write down every step and not only the final answer?',
   home:'Make a table with the columns Day and Total. Add 3 each day for 4 days, and write a new row for each day.'});
 NEXT.concept({id:'trace-testdata',name:'Choose test data',world:'data',room:'3.5',
@@ -36,7 +36,7 @@ NEXT.misc({id:'m-trace-normalOnly',c:'trace-testdata',
   parent:'Your child may think a few ordinary test values prove a program works.',
   talk:'Ask: which book number was at the edge of the Junior shelf rule?'});
 NEXT.misc({id:'m-trace-skipRows',c:'trace-table',
-  kid:'It is easy to think you only write the last value. A trace table keeps a row for every step, so you can see exactly where a value goes wrong.',
+  kid:'It is easy to think you only write the last value. A trace table keeps a row for every change, so you can see exactly where a value goes wrong.',
   parent:'Your child may skip steps and record only the final answer.',
   talk:'Ask: if you write only the last value, how could you find the step that went wrong?'});
 NEXT.misc({id:'m-trace-lessEq',c:'trace-find',
@@ -86,7 +86,7 @@ NEXT.episode({
     }},
     {who:'hana',face:'think',say:'What you just did is a {{dryrun}}. You followed the rule step by step, as if you were the computer, and nothing real had to happen.'},
     {who:'hana',face:'happy',say:'The table at the bottom is a {{tracetable}}. Each time a {{variable}} gets a value, a new row is written. Each run made 2 rows: first Book, then Place.'},
-    {who:'mina',face:'think',say:'A row for every step. Not only the last one. Then you can see exactly where a value goes wrong.'},
+    {who:'mina',face:'think',say:'A row for every change. Not only the last one. Then you can see exactly where a value goes wrong.'},
     {who:'hana',face:'happy',say:'The books 5, 12 and 20 are your {{testdata}}: the values you feed in to see if the rule works. Good test data has normal values, and also values at the edge.'},
     {who:'shelby',face:'wow',say:'5 and 20 are ordinary books. But 12 sits at the very edge of the Junior shelf. That is where the trouble hid.'},
     {who:'kip',face:'think',say:'But WHY did 12 go wrong? The rule says Junior if Book is less than 12. And 12 is 12.'},
@@ -109,7 +109,7 @@ NEXT.episode({
   turn:[
     {type:'teach',c:'trace-table',q:'Kip says: “In a trace table I only need the last value. Why write every row?” What do you tell him?',
       opts:['Each row shows where it went wrong',{t:'You are right, the last row is enough',m:'m-trace-skipRows'},{t:'More rows make the table look neat'}],a:0,
-      why:'A row for every step lets you see the exact step where a value goes wrong. The last value shows only that something is wrong, not where.'},
+      why:'A row for every change lets you see the exact step where a value goes wrong. The last value shows only that something is wrong, not where.'},
     {type:'num',c:'trace-table',q:'In the toy, how many rows does the trace table have after ONE whole run of the rule? (Hint: one row each time a box gets a value.)',a:2,unit:'rows',min:0,max:6,step:1,
       wrong:{'1':'m-trace-skipRows'},uses:['tracetable'],
       why:'Book gets its value first, which makes row 1. Place gets its value next, which makes row 2. Writing only the last row would give 1 row and would hide where Book came from.'},

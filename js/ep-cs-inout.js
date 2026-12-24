@@ -169,7 +169,7 @@ NEXT.episode({
 
   next:{beats:[
     {who:'mina',face:'smug',say:'So here is the Case of the Literal Robot. Bolt was never broken. Everything went IN, and he followed it exactly. The mistake was in what we SAID.'},
-    {who:'kip',face:'cheer',say:'The {{instruction}}s! We gave him a bad {{algorithm}}, and he did it perfectly. That is why the jam went on the outside!'},
+    {who:'kip',face:'cheer',say:'The {{instruction}}s! We gave him a bad {{algorithm}}, and he did it perfectly. That is why he walked into the wall!'},
     {who:'hana',face:'happy',say:'Case closed. Bolt is literal, not broken. Mina, write it on your scoreboard.'},
     {who:'mina',face:'smug',say:'Already done. I wrote it before you finished the sentence.'},
     {who:'narrator',say:'SPLASH! The workshop door bursts open, and a very wet gardener stands there, with a straw hat full of water.'},

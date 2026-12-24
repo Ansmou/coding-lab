@@ -9,7 +9,7 @@ PL.word({id:'password',w:'password',say:'PASS-werd',room:'5.1',
   root:'A pass lets you through a gate, and a word is what you say. A password is the word that lets you through.',
   formal:'A password is a secret set of characters that a user enters to prove who they are. It gives access to an account or device.'});
 PL.word({id:'twostep',w:'two-step check',say:'TOO-STEP CHEK',room:'5.1',
-  mean:'A second check after your password, such as a code sent to a grown-up’s phone. It keeps an account safe even if someone learns the password.',
+  mean:'A second check after your password, such as a code sent to a grown-up’s phone. It helps keep an account safe even if someone learns the password.',
   ex:'Zeba’s tablet asks for her password and then a code. That is two steps.',
   root:'It has two steps, so it is called a two-step check.',
   formal:'A two-step check, also called two-factor authentication, asks for two different pieces of proof. An example is a password and a code sent to a phone.'});
@@ -23,7 +23,7 @@ NEXT.concept({id:'pass-secret',name:'Keep it secret',world:'safe',room:'5.1',
   dinner:'Why does sharing a password make it weaker, even with a kind friend?',
   home:'Write a pretend password on paper and seal it in an envelope. Talk with a grown-up about who may open it, and why.'});
 NEXT.concept({id:'pass-twostep',name:'A second check',world:'safe',room:'5.1',
-  sum:'A two-step check asks for a second proof after the password, such as a code sent to a grown-up’s phone. If a password leaks, the second step still stops a stranger.',
+  sum:'A two-step check asks for a second proof after the password, such as a code sent to a grown-up’s phone. If a password leaks, the second step can still stop a stranger. Never give the code to anyone who asks for it, and change the leaked password.',
   dinner:'Why is a door with a lock and a bolt harder to open than a door with only a lock?',
   home:'Play two-step door. A friend guards a paper door and asks for a secret word, and then for a special handshake. Both must be right to get in.'});
 
@@ -132,7 +132,7 @@ NEXT.episode({
     {c:'pass-twostep',transfer:true,uses:['twostep'],q:'Kip’s game asks for his password and then a code from a grown-up’s phone. A stranger learns Kip’s password. What happens?',
       opts:['They are stopped: they need the code',{t:'They get in: one password is enough',m:'m-pass-same'},'The game just gives them the code'],a:0,
       hint:'How many steps are there?',
-      why:'The second step is a code on a grown-up’s phone, and the stranger does not have it. Two checks are harder to pass than one.'}
+      why:'The second step is a code on a grown-up’s phone, and the stranger does not have it. So never tell a stranger the code. Ask a grown-up to help change the password too.'}
   ],
 
   more:[

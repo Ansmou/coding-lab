@@ -28,7 +28,7 @@ NEXT.concept({id:'bin-place',name:'Place values',world:'machine',room:'4.1',
 NEXT.concept({id:'bin-max',name:'The biggest number',world:'machine',room:'4.1',
   sum:'Four lights can make 16 different patterns, the numbers 0 to 15. The pattern 1111 is 15, the biggest. More lights make bigger numbers.',
   dinner:'If you add a fifth light, can you count higher? How do you know?',
-  home:'Use your four coins to count from 0 up to 15, changing the coins one at a time. Write each pattern down.'});
+  home:'Use your four coins to count from 0 up to 15. Sometimes you must turn more than one coin. Write each pattern down.'});
 
 NEXT.misc({id:'m-bin-ten',c:'bin-place',
   kid:'Read binary 10 light by light: one 2 and no 1s. That is two, not ten. We say it “one zero”.',

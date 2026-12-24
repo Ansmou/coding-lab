@@ -99,7 +99,7 @@ NEXT.episode({
   why:[
     {q:'But WHY does Bolt swap only neighbours?',a:'His arm reaches only the book next door. A bubble sort uses one simple step again and again: compare two neighbours, and swap them if the left one is bigger.'},
     {q:'But WHY is it called a bubble sort?',a:'The big cards drift toward the end of the row, a little at a time, like bubbles rising in a drink.'},
-    {q:'But WHY is one pass not enough?',a:'In one pass each card moves only a short way. The 1 in 5 2 8 1 9 crept just one place left, so Bolt needed 3 passes with swaps.'},
+    {q:'But WHY is one pass not enough?',a:'In one pass a small card can creep only one place left. The 1 in 5 2 8 1 9 had three places to go, so Bolt needed 3 passes with swaps.'},
     {q:'But WHY does Bolt do a pass with no swaps at the end?',a:'He cannot see the whole row at once. A pass with no swaps proves that every neighbour pair is in the right order.'}
   ],
 

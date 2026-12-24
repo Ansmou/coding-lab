@@ -36,7 +36,7 @@ NEXT.misc({id:'m-flow-anyway',c:'flow-trace',
   parent:'Your child may think the arrows are just lines that join shapes.',
   talk:'Ask: what would a one-way street sign mean if you could drive either way?'});
 NEXT.misc({id:'m-flow-noStop',c:'flow-loopback',
-  kid:'Many people first think a flowchart needs no Stop. It does. Without a way out, the chart goes round forever, like the old sprinkler chart.',
+  kid:'Many people first think a flowchart needs no Stop. It does. Without a way out, the chart can never finish, like the old sprinkler chart.',
   parent:'Your child may think a flowchart can end without a Stop, or that a loop can run with no way out.',
   talk:'Ask: where does the old sprinkler chart go when the soil is wet?'});
 NEXT.misc({id:'m-flow-shapes',c:'flow-symbols',
@@ -210,7 +210,7 @@ NEXT.episode({
     {who:'hana',face:'think',say:'Look at the arrow after “Spray 1 minute”. It points back to the diamond, so the chart asks the question again. An arrow that goes back makes a {{loop}}.'},
     {who:'hana',face:'happy',say:'The diamond holds a {{condition}}, a yes or no question. Each time round, the chart asks it again and takes the arrow that matches the answer.'},
     {who:'mina',face:'think',say:'The old chart has four shapes, but only three arrows. The diamond has a Yes arrow. Where is the No arrow?'},
-    {who:'hana',face:'think',say:'Press NO on the old chart. The chart is stuck. Only the Yes arrow leads on, and it loops back. Nothing leads to Stop, so the sprinkler can only go round and round.'},
+    {who:'hana',face:'think',say:'Press NO on the old chart. The chart is stuck. Only the Yes arrow leads on, and it loops back. Nothing leads to Stop, so nothing ever turns the sprinkler off.'},
     {who:'kip',face:'worry',say:'So that is why the garden floods. It never reaches Stop!'},
     {who:'hana',face:'happy',say:'Now switch on Add the No arrow, and press YES, YES, then NO. The chart sprays 2 minutes, takes the No arrow, and reaches Stop.'},
     {who:'bolt',face:'happy',say:'Beep-boop. Yes, yes, no. Two sprays. Stop. Doing exactly that. It is a very tidy chart now.'},
@@ -222,7 +222,7 @@ NEXT.episode({
   why:[
     {q:'But WHY do arrows go only one way?',a:'A flowchart shows which step comes first, then next. If you could follow an arrow either way, you could not tell the order. Follow it from the tail to the point.'},
     {q:'But WHY does the diamond have two arrows out?',a:'A yes or no question has two answers, so the chart needs a way for each one. A step like a spray has only one way out.'},
-    {q:'But WHY does a flowchart need a Stop?',a:'Stop is the way out. Without it a loop can go round for ever, like the old sprinkler chart. Every answer needs an arrow that leads somewhere.'},
+    {q:'But WHY does a flowchart need a Stop?',a:'Stop is the way out. Without it the chart can never finish, like the old sprinkler chart. Every answer needs an arrow that leads somewhere.'},
     {q:'But WHY are there different shapes?',a:'The shape tells you the job before you read the words. An oval starts or stops, a rectangle does a step, and a diamond asks a question.'}
   ],
 

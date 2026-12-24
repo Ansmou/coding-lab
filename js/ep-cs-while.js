@@ -32,13 +32,13 @@ NEXT.misc({id:'m-while-count',c:'while-check',
   parent:'Your child may think every loop needs a number of repeats, like a count loop.',
   talk:'Ask: how many steps does Bolt take WHILE he is not at the flag? Does the loop know the number?'});
 NEXT.misc({id:'m-while-forever',c:'while-check',
-  kid:'It is easy to think WHILE always runs forever. It stops when the condition becomes false. The old sprinkler plan said “repeat forever”, which is different.',
+  kid:'It is easy to think WHILE always runs forever. It stops when the condition becomes false. The old sprinkler plan had no way out, which is different.',
   parent:'Your child may mix up WHILE with a loop that never stops.',
   talk:'Ask: what makes the sprinkler stop in the new plan?'});
 NEXT.misc({id:'m-while-afterCheck',c:'while-zero',
   kid:'Picture Bolt already on the flag. He asks first, so he takes no steps. WHILE checks before each go, and can run zero times.',
   parent:'Your child may think the check comes at the end of each go.',
-  talk:'Ask: if the soil is already wet, does the can pour once or not at all?'});
+  talk:'Ask: a can pours WHILE the soil is dry. If the soil is already wet, does it pour once or not at all?'});
 NEXT.misc({id:'m-while-sameUntil',c:'while-until',
   kid:'Lots of people think REPEAT UNTIL can run zero times too. It checks after each go, so it always runs at least once.',
   parent:'Your child may treat REPEAT UNTIL and WHILE as the same loop.',
@@ -91,10 +91,10 @@ NEXT.episode({
     {who:'kip',face:'think',say:'But why not just count 6 steps? That worked too!'},
     {who:'hana',face:'think',say:'A {{countloop}} needs its number before it starts. A WHILE loop needs only a question, a {{condition}}. Make the row 9 cells long, and the same two blocks walk 8 steps. Make it 3 cells, and they walk 2.'},
     {who:'gulnar',face:'happy',say:'Lovely! Saturday’s longer row will not scare Bolt at all.'},
-    {who:'hana',face:'think',say:'Now your sprinklers, Gulnar. The old chart asked about the soil, but only Yes had an arrow. So it was really “repeat forever: spray”. Nothing could tell it to stop. The new plan: WHILE the soil is dry, spray for one minute.'},
+    {who:'hana',face:'think',say:'Now your sprinklers, Gulnar. The old chart asked about the soil, but only Yes had an arrow. When the answer was No, it got stuck and never reached Stop. The new plan: WHILE the soil is dry, spray for one minute.'},
     {who:'gulnar',face:'think',say:'And the soil sensor takes a new reading each time. Dry means yes. Wet means no.'},
     {who:'kip',face:'smug',say:'So in the flowchart the old loop had no No arrow. Now the No arrow leads to Stop. That is the {{flowchart}} fixed!'},
-    {who:'narrator',say:'Gulnar sets the new plan. The sprinklers spin, spray, wheeze, and then stop. The garden is quiet, and the duck leaves for a better puddle.'},
+    {who:'narrator',say:'Gulnar sets the new plan. The soil is soaking wet, so the first answer is no. The sprinklers wheeze and stop. The garden is quiet, and the duck leaves for a better puddle.'},
     {who:'narrator',say:'The Case of the Runaway Sprinklers is solved. The old plan was a loop with no way out. The new plan has a question that can say no.'},
     {who:'gulnar',face:'cheer',say:'My second can works the other way round. It pours first, and only then it looks: REPEAT pour UNTIL the soil is wet. Bolt, what if the soil is already wet?'},
     {who:'hana',face:'happy',say:'That is {{repeatuntil}}. It does its steps first and checks after, and it stops when the answer becomes yes. So it always runs at least once.'},
@@ -107,7 +107,7 @@ NEXT.episode({
   why:[
     {q:'But WHY does a WHILE loop check before each go?',a:'It only does its steps when the answer is yes, so it asks first. If the answer is no from the start, the steps never run.'},
     {q:'But WHY use a question and not a number?',a:'Often nobody knows the number. How long is the row? How long until the soil is wet? A question finds out while the plan runs, so one plan fits every row.'},
-    {q:'But WHY did the old sprinkler never stop?',a:'Its question had only a Yes arrow, so the plan was really “repeat forever”. A WHILE loop can follow the answer no. When the answer turns to no, the loop ends.'},
+    {q:'But WHY did the old sprinkler never stop?',a:'Its question had only a Yes arrow. When the answer was No, the plan got stuck and never reached Stop. A WHILE loop can follow the answer no. When the answer turns to no, the loop ends.'},
     {q:'But WHY does REPEAT UNTIL always run once?',a:'It does the steps first and checks at the end. By the time it asks its question, the steps have already run one time.'}
   ],
 
@@ -120,7 +120,7 @@ NEXT.episode({
       why:'Bolt stands on cell 1 and the flag is on cell 9, so he needs 8 steps to get there. The plan does not know the number. The 6 was only the old row, and 9 counts the cells, not the steps.'},
     {c:'while-check',q:'Gulnar’s rows change every Saturday. Which plan reaches the flag on any row?',
       opts:['WHILE not on the flag, go forward',{t:'Repeat 6 times, go forward',m:'m-while-count'},{t:'WHILE Bolt is on the flag, go forward'}],a:0,
-      why:'The WHILE plan asks a question, so it fits any length. Repeat 6 only fits a row of 6. And “WHILE Bolt is on the flag” is false at the start, so he would not move.'},
+      why:'The WHILE plan asks a question, so it fits any length. Repeat 6 only fits a flag that is 6 steps away. And “WHILE Bolt is on the flag” is false at the start, so he would not move.'},
     {type:'order',c:'while-check',q:'The new sprinkler plan runs. The soil is dry at first, and wet after one spray. Put what happens in order.',
       items:['Ask: is the soil dry? (Yes)','Spray for one minute','Ask again: is the soil dry? (No)','Stop spraying'],
       why:'The question comes first. If the answer is yes, the sprinkler sprays, and then it asks again. Only when the answer is no does it stop.'},
